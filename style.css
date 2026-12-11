@@ -1,49 +1,62 @@
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap');
-body{
-    margin: 0;
-    padding: 0;
-    background-size: cover;
-    background-color: #0ab3fc;
-    font-family: 'Ubuntu Mono', monospace;
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Ubuntu+Mono&display=swap');
+
+:root { --paper: #faf8f3; --ink: #1a1a1a; --muted: #6b6760; --rule: #e4e0d8; --accent: #9b2c2c; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #161514; --ink: #ecebe8; --muted: #9a958c; --rule: #2c2a27; --accent: #e08a7a; }
+
 }
-  .box{
-    text-align: center;
-    margin: auto;
-    margin-top: 5%;
-    color: black;
-  }
-  .box-img{
-    width: 250px;
-    height: 250px;
-  }
-  .box h1{
-    font-size: 40px;
-    letter-spacing: 2px;
-    font-weight: 400;
-  }
-  .box h5{
-    font-size: 20px;
-    font-weight: 200;
-    padding: 10px;
-  }
-  ul{
-    margin: 0;
-    padding: 0;
-  }
-  .box li{
-    display: inline-block;
-    padding: 10px;
-    margin: 6px;
-    list-style: none;
-  }
-  .box li a{
-    color: black;
-    text-decoration: none;
-    font-size: 40px;
-    transition: all ease-in-out 250ms;
-    padding: 10px;
-  }
-  .box li a:hover{
-    color: royalblue;
-  }
-  
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid var(--rule); }
+.hello { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
+header img { width: 176px; height: 176px; flex-shrink: 0; background: #faf8f3; border-radius: 16px; }
+h1 { margin: 0; font: 400 52px/1.05 'Instrument Serif', Georgia, serif; letter-spacing: -0.3px; }
+.scribble { display: block; width: 200px; height: 12px; margin: 2px 0 6px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.tagline { margin: 4px 0 0; font-size: 17px; color: var(--muted); max-width: 40ch; }
+.meta { margin: 0; color: var(--muted); font-size: 15px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+.links a {
+  border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 14px;
+  color: var(--ink); text-decoration: none; font-size: 15px;
+}
+.links a:hover { background: var(--ink); color: var(--paper); }
+.links a:first-child { background: var(--ink); color: var(--paper); }
+
+h2, .mono { font-family: 'Ubuntu Mono', monospace; }
+h2 { margin: 48px 0 16px; font-size: 13px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+h2::before { content: ""; display: block; width: 28px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+.companies { text-align: center; }
+.companies h2::before { margin-inline: auto; }
+.companies ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; }
+.companies ul { align-items: center; gap: 16px 48px; }
+.companies li { color: var(--muted); display: flex; }
+.companies svg { height: 26px; width: auto; }
+.companies li:first-child svg { height: 32px; }
+.companies li:nth-child(2) svg { height: 17px; } /* Porter wordmark is wide; optically match the others */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline > li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.timeline > li:last-child { border-bottom: 0; }
+.when { font: 13px/1.9 'Ubuntu Mono', monospace; color: var(--muted); }
+h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+.at { color: var(--accent); font-weight: 500; }
+.at::before { content: "· "; color: var(--muted); }
+.timeline ul { margin: 0; padding-left: 18px; list-style: disc; }
+.timeline li li { margin-bottom: 4px; }
+section p { margin: 0; }
+
+a { color: var(--accent); }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+
+@media (max-width: 520px) {
+  header { flex-direction: column-reverse; align-items: flex-start; }
+  header img { width: 120px; height: 120px; }
+  .timeline > li { grid-template-columns: 1fr; gap: 2px; }
+}
